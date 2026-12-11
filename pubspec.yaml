@@ -1,0 +1,49 @@
+name: invoiceease
+description: "InvoiceEase: invoice and receipt generator with payment tracking for micro-businesses (CS 413)."
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.9.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  supabase_flutter: ^2.18.0   # Auth + Postgres (Backend-as-a-Service)
+  pdf: ^3.11.0                # builds the invoice PDF (replaces jsPDF)
+  printing: ^5.13.0           # opens the share sheet for the PDF
+  fl_chart: ^1.0.0            # monthly earnings bar chart (replaces Chart.js)
+  flutter_dotenv: ^6.0.0      # reads SUPABASE_URL / SUPABASE_ANON_KEY from .env
+  intl: ^0.20.0               # number and date formatting
+  shared_preferences: ^2.5.0  # keeps unsaved invoice drafts on the phone
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - .env
+    - assets/images/logo.png
+
+  # Manrope (SIL Open Font License, see assets/fonts/OFL.txt)
+  fonts:
+    - family: Manrope
+      fonts:
+        - asset: assets/fonts/Manrope_400Regular.ttf
+          weight: 400
+        - asset: assets/fonts/Manrope_500Medium.ttf
+          weight: 500
+        - asset: assets/fonts/Manrope_600SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/Manrope_700Bold.ttf
+          weight: 700
+        - asset: assets/fonts/Manrope_800ExtraBold.ttf
+          weight: 800
+
+# image 4.11.0 calls ZLibDecoder.decodeLazy, which archive 4.0.x lacks,
+# and pdf caps archive below 4.1.0. Pin image to a compatible release.
+dependency_overrides:
+  image: 4.8.0
