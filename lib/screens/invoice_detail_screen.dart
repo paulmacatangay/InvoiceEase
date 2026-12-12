@@ -544,7 +544,12 @@ class _InvoiceDetailScreenState extends State<InvoiceDetailScreen> {
                     child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white),
                   )
                 : const Icon(Icons.ios_share_rounded),
-            label: Text(isPaid ? 'Share acknowledgment receipt' : 'Share billing statement'),
+            // One centred line: on narrow phones or with large text, the label
+            // shrinks a little instead of wrapping.
+            label: FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Text(isPaid ? 'Share acknowledgment receipt' : 'Share billing statement'),
+            ),
           ),
           if (!invoice.isCancelled) ...[
             const SizedBox(height: 10),

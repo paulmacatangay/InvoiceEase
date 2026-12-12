@@ -150,6 +150,35 @@ Log in, create an invoice (for example 2 × PHP 250.00 and 3 × PHP 99.50,
 10% discount, 12% tax → total PHP 804.89), export the PDF, then mark it Paid
 and open **Monthly earnings**.
 
+## Demo data (for presentations)
+
+`supabase/seed_demo.sql` fills one account with a sample business
+("Santos Prints & Crafts", demo TIN 000-123-456) and 14 invoices: paid
+invoices over the last 6 months (so the Earnings chart has bars), unpaid ones
+(one overdue, one still editable), one cancelled invoice and one credit memo.
+Dates are counted back from the day you run it. Everything is fictional.
+
+1. Sign up a separate demo account in the app (for example
+   `yourname+demo@gmail.com`). Invoices can't be deleted, so keep demo data
+   out of your real account.
+2. Put its email on the `CHANGE THIS` line of `supabase/seed_demo.sql`.
+3. Run the file in **SQL Editor**, then log in as the demo account and pull
+   down to refresh.
+
+The script refuses an account that already has invoices. To load the demo
+data again, run `supabase/demo_reset.sql` (same email line) first; it only
+works on an account with the demo TIN.
+
+**Screenshots and PDFs for the presentation:** `tool/demo_screenshots_test.dart`
+renders the app's real screens and PDFs with the same demo business and
+invoices, without Supabase:
+
+```bash
+flutter test tool/demo_screenshots_test.dart
+```
+
+The PNGs (1080 px wide) and PDFs go to `build/demo_screenshots/`.
+
 ## Tests
 
 ```bash
